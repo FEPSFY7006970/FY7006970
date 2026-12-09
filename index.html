@@ -1,136 +1,146 @@
 <!DOCTYPE html>
-<!--
-  CODE MARKERS: use these to learn which parts are whose
-  [WORKSHEET H1/H2/H3/H4]  copied from the lab worksheets
-  [YOUR ARTICLE]           your own version of the text, word for word
-  [CLAUDE ADDED]           added by Claude, not in the worksheets
-  [CHANGED FROM WORKSHEET] worksheet code that was modified, with the reason
-  [CREATIVE TOUCH]         the optional "one creative bit"
--->
 <html>
   <head>
-    <meta charset="UTF-8"> <!-- [CLAUDE ADDED] makes characters such as the curly apostrophe display correctly -->
+    <meta charset="UTF-8">
     <title>ENG0018 Conference Project</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1"> <!-- [WORKSHEET H2] -->
-    <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css"> <!-- [WORKSHEET H2] -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+    <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
 
-    <!-- [WORKSHEET H2] style for tables -->
+    <!-- style for tables -->
     <style>
       table {
         font-family: arial, sans-serif;
         border-collapse: collapse;
-        width: 30%;
+        width: 100%;
       }
       td, th {
-        border: 1px solid #dddddd;
+        border: 1px solid #2B454B;
         text-align: left;
         padding: 8px;
       }
       tr:nth-child(even) {
-        background-color: #dddddd;
+        background-color: #16292F;
       }
     </style>
 
-    <!-- [WORKSHEET H2] indented paragraph style (used for the table of contents) -->
     <style>
-      p.ex1 {
-        margin-left: 250px;
+      body {
+        background-color: #0F1F24;
+        color: #E8F3F5;
+        font-family: Arial, sans-serif;
+        font-size: 18px;
+        line-height: 1.7;
+        margin: 0;
       }
-    </style>
-
-    <!-- [WORKSHEET H2] -->
-    <style>
-      .mySlides {display:none;}
-    </style>
-
-    <!-- [CREATIVE TOUCH] restyle based on the presentation cover image: dark teal, one pale-teal accent,
-         thin 1px lines, spaced capital headings, and the text-free slide background used once as a header image.
-         Plain CSS only (no scripts, no outside fonts). It overrides the worksheet styles above where they clash. -->
-    <style>
-      :root {
-        --bg: #0F1F24;      /* dark teal, sampled from the image */
-        --line: #2B454B;    /* thin rules */
-        --text: #E8F3F5;
-        --muted: #9DB8BE;
-        --accent: #8FD3DE;  /* the one accent colour */
+      a {
+        color: #8FD3DE;
       }
-      html { scroll-behavior: smooth; }
-      body { margin: 0; background-color: var(--bg); color: var(--text); font-family: "Segoe UI", Arial, sans-serif; font-size: 18px; line-height: 1.75; }
-      a { color: var(--accent); text-underline-offset: 3px; }
-      a:hover { color: #ffffff; }
+      mark {
+        background-color: #8FD3DE;
+        color: #0F1F24;
+      }
 
-      /* banner strip: white so the dark logo stays visible */
-      .banner { background: #ffffff; padding: 14px 20px; text-align: center; }
-      .banner img { display: block; margin: 0 auto; width: 100%; max-width: 520px; height: auto; }
+      .banner {
+        background-color: #FFFFFF;
+        padding: 10px;
+        text-align: center;
+      }
+      .banner img {
+        width: 500px;
+        height: auto;
+      }
 
-      /* header image with the title on the dark right-hand side, as on the slides */
-      .hero { background: #0F1F24 url(hero.jpg) left center / cover no-repeat; min-height: 560px; display: flex; align-items: center; justify-content: flex-end; }
-      .hero-text { width: 46%; box-sizing: border-box; padding: 48px 6vw 48px 0; }
-      .hero h1 { margin: 0; font-size: 13px; font-weight: 400; letter-spacing: 0.35em; text-transform: uppercase; color: var(--accent); }
-      .hero h1 b, .hero h2 b { font-weight: inherit; }
-      .hero h2.urn { margin: 6px 0 0 0; font-size: 13px; font-weight: 400; letter-spacing: 0.2em; color: var(--muted); }
-      .hero hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
-      .hero h2.title { margin: 0; font-size: clamp(22px, 2.6vw, 38px); font-weight: 300; letter-spacing: 0.14em; line-height: 1.4; text-transform: uppercase; color: var(--text); }
+      .header {
+        background-image: url("hero.jpg");
+        background-size: cover;
+        background-position: center;
+        padding: 100px 20px;
+      }
+      .header-text {
+        width: 60%;
+        margin-left: 20%;
+        padding: 40px;
+        text-align: center;
+        background-color: rgba(15, 31, 36, 0.75);
+      }
+      .header-text h1 {
+        font-size: 16px;
+        letter-spacing: 4px;
+        color: #8FD3DE;
+      }
+      .header-text h2 {
+        font-size: 16px;
+        letter-spacing: 2px;
+        color: #9DB8BE;
+      }
+      .header-text h2.title {
+        font-size: 36px;
+        letter-spacing: 6px;
+        text-transform: uppercase;
+        color: #FFFFFF;
+      }
+      .header-text h2.subtitle {
+        font-size: 18px;
+        font-weight: normal;
+        letter-spacing: 5px;
+        text-transform: uppercase;
+        color: #E8F3F5;
+      }
+      .header-text hr {
+        border: 0;
+        border-top: 1px solid #8FD3DE;
+        margin: 20px 0;
+      }
 
-      /* article column */
-      .page { max-width: 820px; margin: 0 auto; padding: 24px 24px 80px 24px; }
-      .page p { margin: 14px 0; }
-      .page h3 { margin: 64px 0 18px 0; padding-bottom: 10px; border-bottom: 1px solid var(--line); font-size: 14px; font-weight: 400; letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent); scroll-margin-top: 16px; }
-      .page h4 { margin: 34px 0 6px 0; font-size: 19px; font-weight: 600; color: #B7E3EA; }
-      mark { background: rgba(143, 211, 222, 0.22); color: #ffffff; padding: 2px 6px; }
+      .page {
+        margin-left: 20%;
+        margin-right: 20%;
+        padding: 20px;
+      }
+      h3 {
+        color: #8FD3DE;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        border-bottom: 1px solid #2B454B;
+        padding-bottom: 8px;
+        margin-top: 50px;
+      }
+      h4 {
+        color: #B7E3EA;
+        margin-top: 30px;
+      }
+      hr {
+        border: 0;
+        border-top: 1px solid #2B454B;
+      }
 
-      /* table of contents (the worksheet table, restyled) */
-      p.ex1 { margin-left: 0; }
-      table { width: 100%; font-family: inherit; }
-      th, td { border: 1px solid var(--line); padding: 10px 14px; }
-      tr:nth-child(even) { background-color: transparent; }
-      th h3 { margin: 6px 0; padding: 0; border: 0; }
-
-      /* references */
-      .page h3#References ~ p { padding-left: 2em; text-indent: -2em; font-size: 16px; color: var(--text); overflow-wrap: anywhere; }
-
-      /* video, chart, timestamp and word count */
-      video { display: block; width: 100%; max-width: 800px; height: auto; border: 1px solid var(--line); background: #000; }
-      #chart_div { margin: 14px 0 26px 0; }
-      #last-updated, #totalWordCount { font-family: Consolas, "Courier New", monospace; font-size: 13px; letter-spacing: 0.08em; color: var(--muted); margin: 8px 0; }
-      .verify { display: block; margin: 10px 0; padding: 7px 16px; background: transparent; color: var(--accent); border: 1px solid var(--accent); font-family: inherit; font-size: 13px; letter-spacing: 0.08em; cursor: pointer; }
-      .verify:hover { background: rgba(143, 211, 222, 0.15); }
-      .page hr { border: 0; border-top: 1px solid var(--line); margin: 40px 0 20px 0; }
-
-      @media (max-width: 760px) {
-        .hero { min-height: 0; justify-content: flex-start; background-position: 25% center; }
-        .hero-text { width: 100%; padding: 140px 24px 40px 24px; background: linear-gradient(to bottom, rgba(15, 31, 36, 0), rgba(15, 31, 36, 0.92) 55%); }
-        table { font-size: 16px; }
+      #last-updated, #totalWordCount {
+        color: #9DB8BE;
+        font-size: 14px;
       }
     </style>
   </head>
 
-  <!-- [CHANGED FROM WORKSHEET] the worksheet body tag is <body style="background-color:#FFFFFF;margin-left:50px;">
-       The colours and margins now come from the [CREATIVE TOUCH] style block, so the tag is plain. -->
   <body>
 
-    <!-- [WORKSHEET H1] banner image. [CLAUDE ADDED] wrapped in a white strip, and sized in the style block -->
     <div class="banner">
-      <img src="WebBanner2026.png" alt="Banner" width="1200" height="300">
+      <img src="WebBanner2026.png" alt="Banner">
     </div>
 
-    <!-- [CREATIVE TOUCH] header image area. The three headings inside are the worksheet's (H2) module heading, URN and title -->
-    <div class="hero">
-      <div class="hero-text">
-        <!-- [WORKSHEET H2] module heading and URN -->
+    <div class="header">
+      <div class="header-text">
         <h1><b>ENG0018 Computer Laboratory 2026/27</b></h1>
-        <h2 class="urn">Student URN: 7006970</h2>
+        <h2>Student URN: 7006970</h2>
         <hr>
-        <!-- [WORKSHEET H2] article title. [CHANGED FROM WORKSHEET] the inline font-family:calibri style was removed (the style block sets the font) -->
-        <h2 class="title"><b>Generative AI in Education: Enhancing Learning or Replacing It?</b></h2>
+        <h2 class="title"><b>Generative AI in Education:</b></h2>
+        <h2 class="subtitle">Enhancing Learning or Replacing It?</h2>
+        <hr>
       </div>
     </div>
 
-    <!-- [CLAUDE ADDED] article column: keeps the text at a readable width. Closed just before </body> -->
     <div class="page">
 
-    <!-- [WORKSHEET H2] table of contents, each link jumps to the heading with the same id -->
-    <p class="ex1">
     <table>
       <tr>
         <th><h3>Table of contents</h3></th>
@@ -148,82 +158,142 @@
         <td><a href="#Conclusion">Conclusion</a></td>
       </tr>
       <tr>
+        <td><a href="#Figures">Figures</a></td>
+      </tr>
+      <tr>
         <td><a href="#References">References</a></td>
       </tr>
     </table>
-    </p>
 
     <hr>
 
     <!-- ////////////////////////////// Abstract ////////////////////////////// -->
-    <!-- [WORKSHEET H2] heading pattern. [YOUR ARTICLE] your abstract (not counted in the word count) -->
     <h3 id="Abstract">Abstract</h3>
-    <p>This paper asks whether generative AI (GenAI) enhances learning or replaces it, basing findings on five sources and the author's three year experience of using GenAI in his academic studies, day to day life and business. The evidence suggests that GenAI can improve academic performance (Deng et al., 2025) and help students with disabilities to organise and clarify their work (Zhao, Chen and Cox, 2025), although research on neurodivergent learners remains limited (Ronksley-Pavia et al., 2025). However, high school mathematics students performed worse once a standard GPT-4 tool was removed, while a tutor that gave hints instead of answers reduced this negative effect (Bastani et al., 2025). The paper argues that the outcome depends on the student's mindset, intent, the subject being studied and how institutions set expectations and design assessments (Miao and Holmes, 2023). It concludes that GenAI should be used as a supportive tool, and not as a replacement for effort and critical thinking.</p>
+    <p>This paper asks whether generative AI (GenAI) enhances learning or replaces it, basing findings on five sources and the author's three years of experience of using GenAI in his academic studies, and day to day life. The evidence suggests that GenAI can improve academic performance (<a href="#ref1">Deng et al., 2025</a>) and help students with disabilities to organise and clarify their work (<a href="#ref3">Zhao, Cox and Chen, 2025</a>), although research on neurodivergent learners remains limited (<a href="#ref4">Ronksley-Pavia et al., 2025</a>). However, high school mathematics students performed worse once a standard GPT-4 tool was removed, while a tutor that gave hints instead of answers reduced this negative effect (<a href="#ref2">Bastani et al., 2025</a>). The paper argues that the outcome depends on the student's mindset, intent, the subject being studied and how institutions set expectations and design assessments (<a href="#ref5">Miao and Holmes, 2023</a>). It concludes that GenAI should be used as a supportive tool, and not as a replacement for effort and critical thinking.</p>
 
     <!-- ////////////////////////////// Introduction ////////////////////////////// -->
     <h3 id="Introduction">Introduction</h3>
-    <!-- [CLAUDE ADDED] this div gives the word count script something to read. The id must match the script below -->
     <div id="Introduction_InText">
-<p>I would like to start this conference project by first briefly explaining why I chose to do this topic. I also chose this topic as I have integrated Generative AI technology in my studies and day to day life for almost 3 years now, so I started roughly when generative AI got popular and would like to take this conference project as an opportunity to reflect upon this experience and give my opinions and comments on this technology, or in other words, using myself as a source of feedback and data.</p>
-<p>Generative artificial intelligence (GenAI) refers to a branch of artificial intelligence technology of computer systems that based on the user’s input instructions, produce information outputs in the form of text, audio, images, videos, computer code or commands on a computer device. Tools such as ChatGPT and Claude are increasingly available to students where the memorising and independent thinking process is critical to their education and learning experience. With tools of this category and type that are specified for educational purposes increasing more and more since this branch of demand has been seen as a gap in the market with high potential by social media and other forms of information distribution, this raises a critical question: does this technology improve education? Or does it make it easier to avoid learning? The answer shouldn’t be this definite and is not that simple. GenAI can support learning when used as a tutor or feedback tool, but it can undermine learning when it is used to replace the resistance needed to learn and memorise the knowledge needed for the student to proceed in their education, especially in subjects where basic concepts and habits are critical and are in need to be developed at an early stage of learning for them to proceed in said field or subject in the future, and unlike when they are doing independent study, are examined without their thinking assistant.</p>
+<p>Generative artificial intelligence (GenAI) refers to computer systems that based on the user’s instructions, produce outputs in the form of text, images, etc. Tools such as ChatGPT and Claude are increasingly available to students where the memorising and independent thinking process is critical to their education and learning experience. With the number of tools of this category that are specified for educational purposes increasing since this branch of demand has been seen as a gap in the market with high potential by social media, this raises a critical question: does this technology improve education? Or does it make it easier to avoid learning? The answer is not that simple.</p>
+<p>I chose this topic as I have integrated GenAI technology in my studies and day to day life for 3 years and would like to reflect upon this experience and give my opinions on this technology.</p>
+<p>In my experience, GenAI served as a very cost-effective tutor, having almost infinite patience and the ability to explain a concept in simpler terminology. My Physics A-level grade has increased significantly due to this technology. GenAI has been like a second brain to me, helping me build my own website and software products. It is, however, very easy to be reliant on this technology especially in the decision-making process, though I have also learnt some useful thinking methods and structures that I found useful and beneficial for me in daily life using GenAI.</p>
     </div>
 
     <!-- ////////////////////////////// Analysis and discussion ////////////////////////////// -->
     <h3 id="Analysis and discussion">Analysis and discussion</h3>
-    <!-- [CLAUDE ADDED] counted div, as for the Introduction -->
     <div id="Analysis_InText">
 <h4>How GenAI can enhance learning:</h4>
-<p>Research suggests that the benefits are measurable. Deng et al. (2025) reviewed 69 experimental studies and discovered that ChatGPT can in fact improve the academic performance of a student and has improved their thinking and understanding on a higher and deeper level in experimented topic. However, the authors also identified the need for further research into longer term effects despite promising, positive results, and suggested that this should not be treated as proof that every form of AI usage improves learning.</p>
-<p>GenAI may therefore be the best interactive learning tool/assistant due to GenAI being best at simulating a live and constantly changing conversational environment where there is a certain amount of thinking and arranging required to give a response instead of an inside voice response.</p>
+<p>Research suggests that the benefits are measurable. <a href="#ref1">Deng et al. (2025)</a> reviewed 69 experimental studies and discovered that ChatGPT can improve the academic performance of a student and has improved their thinking and understanding on a higher and deeper level in experimented topic. However, the authors also identified the need for further research into longer term effects despite promising, positive results, and suggested that this should not be treated as proof that every form of AI usage improves learning.</p>
 <h4>How GenAI can replace learning:</h4>
-<p>The main risk is the students’ goal or mindset. Not all students’ motives are to improve academically or to enhance their understanding in a certain topic or subject, they could approach this tool with the goal of completing a task in mind. So, despite near perfect results on the assignment, traditional or out of date methods no longer guarantee the student may be fully capable of solving a similar problem alone, and thus the assignment does not fully reflect the actual ability of the student.</p>
-<p>Bastani et al. (2025) investigated AI tutoring with roughly 1000 high school mathematics students, giving them access to a standard GPT-4 tool. He found that students who had access to the model performed worse after it was removed and found that a tutor designed to give hints and not direct answers reduced this negative effect. Although the study focused on high school mathematics, it demonstrates that performing better because AI was involved does not mean the same as better learning.</p>
-<h4>Effects of having GenAI integrated into education for modern students.</h4>
-<p>With the number of students with learning disabilities increasing over the past few years, GenAI can bring game changing effects for these students’ education. To students with ADHD for example, GenAI can summarise long lengths of information into shorter, easier to digest chunks, making it easier for the student to read and understand. Gen AI can also mean more advanced and better tools like smart timers for pomodoro sessions are more widely available to these students, and alternative display formats are more achievable and less time has to be spent preparing special learning materials specifically for this audience and allow students to engage with learning materials in ways that better suit their individual needs, making the starting line between the less advantaged and normal, maybe more talented students closer.</p>
-<p>Research by Zhao, Chen and Cox (2025) surveyed 124 students with disabilities in higher education, including students with ADHD and dyslexia. They found that GenAI could support and enhance their learning experience. Particularly through assistance in organisation and improving the clarity of the students’ work. However, participants raised concerns in inaccurate responses, and showed concerns in terms of academic integrity, and that subscription costs for modern AI tools to access the more premium functions they find helpful are not “student friendly.” Similarly, Ronksley-Pavia et al. (2025) found that although GenAI has the potential to support neurodivergent learners, research demonstrating its effectiveness remains limited. And thus, GenAI should be viewed as an additional accessibility tool rather than a replacement for specialist support or individual learning adjustments.</p>
-<h4>Finding a responsible balance, personal viewpoints, and solutions:</h4>
-<p>The educational value of Gen AI is undeniable, it can also be seen as a double edge sword, potentially affecting the user’s education both positively and negatively. Depending on the mindset and the intentions of the user, GenAI can either be beneficial to the user. It also depends on what GenAI is being used to study for, subjects that require more memorising, practise, and repetition, current popular GenAI options might not be the best suited tool for this application. Things like high school maths which help students build a foundation towards higher education and is skill build up training based will not be ideal if trained up by a chatbot where it might take over the thinking process for the user. A useful approach may be only allowing AI use for research referencing and low skill level but mundane tasks.</p>
-<p>Access and fairness also need consideration. In a society where it is visible that AI is going to take over job spaces, having AI usage integrated into your skillset and knowing how to use AI effectively is widely believed to be one of the most competitive skills an applicant can have for the future job market, especially in job spaces where technology usage is high.</p>
-<p>Universities and educators also have a role in setting clear expectations, as well as up to date expectations that allow students to develop the correct mindset towards this technology and giving them the opportunity to develop this skill if they wish to do so. Miao and Holmes (2023) recommend a human-centred approach to GenAI in education, including attention to privacy, ethical use, and appropriate educational design. Institutions should acknowledge the advantages this technology might bring to students, given that they use it properly, and should explain when AI use is permitted to ensure the maximum benefit of students. Assessments should also be designed so that the thinking ability of a student is assessed more than the memorising ability, given the subject topic is suitable, and can contain more problem-solving explanations, practical work, and supervised tasks, helping educators judge students’ understanding and thinking rather than only the final product.</p>
-    </div>
+<p>The main risk is the students’ goal. Not all students’ motives are to improve academically or to enhance their understanding in a certain topic or subject, they could approach this tool with the goal of completing a task in mind. So, despite near perfect results on the assignment, traditional or out of date methods no longer guarantee the student may be fully capable of solving a similar problem alone, so the assignment does not fully reflect the actual ability of the student.</p>
+<p><a href="#ref2">Bastani et al. (2025)</a> investigated AI tutoring with roughly 1000 high school mathematics students, giving them access to a standard GPT-4 tool. They found that students who had access to the model performed worse after it was removed and a tutor designed to give hints and not direct answers reduced this negative effect (<a href="#fig1">Figure 1</a>). Although the study focused on high school mathematics, it demonstrates that performing better because AI was involved does not mean the same as better learning.</p>
+<h4>Effects on students with learning disabilities</h4>
+<p>With the number of students with learning disabilities increasing over the past few years, GenAI can bring game changing effects for these students’ education. To students with ADHD for example, GenAI can summarise long lengths of information into shorter sections, making it easier for the student to read and understand. GenAI can also mean tools like smart timers for pomodoro sessions are more widely available to these students, and alternative display formats are more achievable, making the starting line between the less advantaged and normal students closer.</p>
+<p>Research by <a href="#ref3">Zhao, Cox and Chen (2025)</a> surveyed 124 students with disabilities in higher education. They found that GenAI could support their learning experience. Particularly through assistance in organisation and improving the clarity of the students’ work (<a href="#fig3">Figure 3</a>). However, participants raised concerns in inaccurate responses, and that subscription costs are not “student friendly.” Similarly, <a href="#ref4">Ronksley-Pavia et al. (2025)</a> found that although GenAI has the potential to support neurodivergent learners, research demonstrating its effectiveness remains limited. Thus, GenAI should be viewed as an additional accessibility tool rather than replacing specialist support or individual learning adjustments.</p>
+<h4>Finding a responsible balance and solutions</h4>
+<p>The educational value of GenAI is undeniable, it can also be seen as a double edge sword, potentially affecting the user’s education both ways. It also depends on what GenAI is being used to study, for subjects that require more memorising, practise, and repetition, current popular GenAI options might not be the best suited tool for these applications. A useful approach may be only allowing AI use for research referencing and low skill level but mundane tasks.</p>
+<p>In a society where AI will be taking over job spaces, having AI usage integrated into your skillset and knowing how to use AI effectively is believed to be one of the most competitive skills an applicant can have for the future job market, especially in jobs with high technology usage.</p>
+<p>Educators also need to set clear and up to date expectations that allow students to develop the correct mindset. <a href="#ref5">Miao and Holmes (2023)</a> recommend a human-centred approach to GenAI in education, including attention to privacy, ethical use, and appropriate educational design. Institutions should explain when AI use is permitted for the benefit of students. Assessments should also be designed to assess thinking ability of a student instead of their memorising ability, and contain more problem-solving and explanations.</p>
 
     <!-- ////////////////////////////// Conclusion ////////////////////////////// -->
     <h3 id="Conclusion">Conclusion</h3>
-    <div id="Conclusion_InText">
-<p>Generative AI is neither automatically beneficial not inherently harmful to education. It can make explanations and practise more accessible, but unrestricted reliance can weaken independent problem solving and allow inaccurate information to go unchallenged. The strongest approach is to teach students how to correctly use AI and build up the correct mindset of treating AI as a support tool, not a replacement for effort, teaching, critical thinking or innovation and should set up more activities that strengthen creativity skills and critical thinking. Education should measure the full ability and potential of the student, not just on how well the student is at following instructions on an assignment and how effectively they can generate an answer.</p>
+<p>Generative AI is neither automatically beneficial nor inherently harmful to education. It can make explanations and practise more accessible, but unrestricted reliance can weaken independent problem solving and allow inaccurate information to go unchallenged (<a href="#fig2">Figure 2</a>). The strongest approach is to teach students how to correctly use AI and build up the correct mindset of <mark>treating AI as a support tool</mark>, not a replacement for effort, or teaching and should set up more activities that strengthen creativity skills and critical thinking. Education should measure the full ability and potential of the student, not just on how well the student is at following instructions on an assignment.</p>
     </div>
 
+    <!-- ////////////////////////////// Figures ////////////////////////////// -->
+    <h3 id="Figures">Figures</h3>
+    <div id="chart_div1"></div>
+    <p id="fig1">Figure 1: Change in grades compared with students who had no AI access. GPT Tutor students showed no significant difference on the exam. Source: <a href="#ref2">Bastani et al. (2025)</a>.</p>
+    <div id="chart_div2"></div>
+    <p id="fig2">Figure 2: Accuracy of the answers given by GPT Base (%). Source: <a href="#ref2">Bastani et al. (2025)</a>.</p>
+    <div id="chart_div3"></div>
+    <p id="fig3">Figure 3: Why students with disabilities used ChatGPT (124 students surveyed). Source: <a href="#ref3">Zhao, Cox and Chen (2025)</a>.</p>
+
+    <script type="text/javascript">
+      google.charts.load('current', { 'packages': ['corechart'] });
+      google.charts.setOnLoadCallback(drawChart);
+
+      function drawChart() {
+        var data1 = google.visualization.arrayToDataTable([
+          ['Task', 'GPT Base', 'GPT Tutor'],
+          ['Practice problems (with AI)', 48, 127],
+          ['Exam (AI taken away)', -17, 0]
+        ]);
+        var options1 = {
+          title: 'AI tutoring and high school maths grades',
+          hAxis: { title: 'Task' },
+          vAxis: { title: 'Change in grades (%)' },
+          colors: ['#2B6F7A', '#8FD3DE'],
+          width: 800,
+          height: 400
+        };
+        var chart1 = new google.visualization.ColumnChart(document.getElementById('chart_div1'));
+        chart1.draw(data1, options1);
+
+        var data2 = google.visualization.arrayToDataTable([
+          ['Answer', 'Percentage'],
+          ['Correct', 51],
+          ['Logical error', 42],
+          ['Arithmetic error', 8]
+        ]);
+        var options2 = {
+          title: 'GPT Base answers to practice problems',
+          colors: ['#8FD3DE', '#2B6F7A', '#9DB8BE'],
+          pieSliceText: 'value',
+          width: 800,
+          height: 400
+        };
+        var chart2 = new google.visualization.PieChart(document.getElementById('chart_div2'));
+        chart2.draw(data2, options2);
+
+        var data3 = google.visualization.arrayToDataTable([
+          ['Reason', 'Students (%)'],
+          ['Refining writing', 19],
+          ['Structuring the writing process', 18],
+          ['Explaining topics', 15],
+          ['Summarising learning materials', 14],
+          ['Identifying learning resources', 7]
+        ]);
+        var options3 = {
+          title: 'Reasons for using ChatGPT',
+          hAxis: { title: 'Students (%)' },
+          vAxis: { title: 'Reason' },
+          colors: ['#2B6F7A'],
+          width: 800,
+          height: 400
+        };
+        var chart3 = new google.visualization.BarChart(document.getElementById('chart_div3'));
+        chart3.draw(data3, options3);
+      }
+    </script>
+
     <!-- ////////////////////////////// References ////////////////////////////// -->
-    <!-- [YOUR ARTICLE] your reference list as you wrote it. [WORKSHEET H2] hyperlink pattern for the DOI links -->
     <h3 id="References">References</h3>
-<p>1. Deng, R., Jiang, M., Yu, X., Lu, Y. and Liu, S. (2025) ‘Does ChatGPT enhance student learning? A systematic review and meta-analysis of experimental studies’, Computers &amp; Education, 227, article 105224.<br>
+<p id="ref1">1. Deng, R., Jiang, M., Yu, X., Lu, Y. and Liu, S. (2025) ‘Does ChatGPT enhance student learning? A systematic review and meta-analysis of experimental studies’, Computers &amp; Education, 227, article 105224.<br>
 Full research paper: <a href="https://doi.org/10.1016/j.compedu.2024.105224">https://doi.org/10.1016/j.compedu.2024.105224</a></p>
-<p>2. Bastani, H., Bastani, O., Sungu, A., Ge, H., Kabakcı, Ö. and Mariman, R. (2025) ‘Generative AI without guardrails can harm learning: Evidence from high school mathematics’, Proceedings of the National Academy of Sciences, 122(26), e2422633122.<br>
+<p id="ref2">2. Bastani, H., Bastani, O., Sungu, A., Ge, H., Kabakcı, Ö. and Mariman, R. (2025) ‘Generative AI without guardrails can harm learning: Evidence from high school mathematics’, Proceedings of the National Academy of Sciences, 122(26), e2422633122.<br>
 Full research paper: <a href="https://doi.org/10.1073/pnas.2422633122">https://doi.org/10.1073/pnas.2422633122</a></p>
-<p>3. Zhao, X., Chen, X. and Cox, A. (2025) ‘The use of generative AI by students with disabilities in higher education’, The Internet and Higher Education, 66, article 101014.<br>
+<p id="ref3">3. Zhao, X., Cox, A. and Chen, X. (2025) ‘The use of generative AI by students with disabilities in higher education’, The Internet and Higher Education, 66, article 101014.<br>
 Full research paper: <a href="https://doi.org/10.1016/j.iheduc.2025.101014">https://doi.org/10.1016/j.iheduc.2025.101014</a></p>
-<p>4. Ronksley-Pavia, M., Nguyen, L., Wheeley, E., Rose, J., Neumann, M.M., Bigum, C. and Neumann, D.L. (2025) ‘A scoping literature review of generative artificial intelligence for supporting neurodivergent school students’, Computers and Education: Artificial Intelligence, 9, article 100437.<br>
+<p id="ref4">4. Ronksley-Pavia, M., Nguyen, L., Wheeley, E., Rose, J., Neumann, M.M., Bigum, C. and Neumann, D.L. (2025) ‘A scoping literature review of generative artificial intelligence for supporting neurodivergent school students’, Computers and Education: Artificial Intelligence, 9, article 100437.<br>
 Full research paper: <a href="https://doi.org/10.1016/j.caeai.2025.100437">https://doi.org/10.1016/j.caeai.2025.100437</a></p>
-<p>5. Miao, F. and Holmes, W. (2023) Guidance for generative AI in education and research. Paris: UNESCO.<br>
+<p id="ref5">5. Miao, F. and Holmes, W. (2023) Guidance for generative AI in education and research. Paris: UNESCO.<br>
 Full publication: <a href="https://unesdoc.unesco.org/ark:/48223/pf0000386693">https://unesdoc.unesco.org/ark:/48223/pf0000386693</a></p>
 
     <hr>
 
     <!-- ////////////////////////////// Presentation ////////////////////////////// -->
-    <!-- [WORKSHEET H4] video player. The file name must match the mp4 you upload exactly -->
     <p>Conference Presentation: Generative AI in Education</p>
     <video src="ENG0018 Presentation.mp4" width="800" height="450" controls>
     </video>
 
-  <!-- //////////////////////////////////////////////////////////////////////////////// -->
+<!-- //////////////////////////////////////////////////////////////////////////////// -->
   <!-- ////////////////////////////// Adding last update ////////////////////////////// -->
   <!-- //////////////////////////////////////////////////////////////////////////////// -->
-    <!-- [WORKSHEET H3] timestamp: the code below is the worksheet code with your username and repository filled in -->
     <!-- Last commit time display -->
 <div id="last-updated">Loading last update time...</div>
 <!-- Verify Button -->
-<!-- [CHANGED FROM WORKSHEET] the worksheet button has an inline style (style="display: block; margin: 10px auto; padding: 8px 16px;"); it now uses class="verify" from the style block -->
-<button onclick="verifyLastUpdatedTime()" class="verify">
+<button onclick="verifyLastUpdatedTime()" style="display: block; margin: 10px auto; padding: 8px 16px;">
     Verify Last Modified Time
 </button>
 <script>
@@ -263,17 +333,14 @@ Full publication: <a href="https://unesdoc.unesco.org/ark:/48223/pf0000386693">h
         alert("Last modified time has been successfully verified from GitHub API.");
     }
     // Initial load to display the time on page load
-    // [CHANGED FROM WORKSHEET] the worksheet uses: window.onload = getLastUpdatedTime;
-    // That fails because the word count script below also sets window.onload and overwrites it.
-    // addEventListener lets both scripts run.
-    window.addEventListener('load', getLastUpdatedTime);
+    window.onload = getLastUpdatedTime;
 </script>
 
 
  <!-- //////////////////////////////////////////////////////////////////////////////// -->
   <!-- ////////////////////////////// Word count function ////////////////////////////// -->
   <!-- //////////////////////////////////////////////////////////////////////////////// -->
-<!-- [WORKSHEET H3] word count: placeholder for the total, then the script -->
+<!-- Placeholder for total word count -->
 <p id="totalWordCount"></p>
 <hr>
 <script>
@@ -292,21 +359,17 @@ Full publication: <a href="https://unesdoc.unesco.org/ark:/48223/pf0000386693">h
   function displayTotalWordCount() {
     // Calculate word count for each section and accumulate the total
     const IntroductionCount = displayWordCount("Introduction_InText");
-    // [CHANGED FROM WORKSHEET] the Conclusion is counted too, so there are three counts instead of two.
     const AnalysisCount = displayWordCount("Analysis_InText");
-    const ConclusionCount = displayWordCount("Conclusion_InText");
     // Calculate the sum of all selected sections
-    const totalWordCount = IntroductionCount + AnalysisCount + ConclusionCount;
+    const totalWordCount = IntroductionCount + AnalysisCount;
     // Display the total word count
     document.getElementById("totalWordCount").innerText = `Total word count: ${totalWordCount}`;
   }
   // Run the function for specific sections and display total count when the page loads
-  // [CHANGED FROM WORKSHEET] worksheet: window.onload = displayTotalWordCount; (see the timestamp note above)
-  window.addEventListener('load', displayTotalWordCount);
+  window.onload = displayTotalWordCount;
 </script>
 
     </div>
-    <!-- end of the article column -->
 
   </body>
 </html>
